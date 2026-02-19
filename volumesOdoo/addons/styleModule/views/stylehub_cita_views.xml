@@ -1,0 +1,123 @@
+<odoo>
+    <!-- Lista de citas -->
+    <record id="view_stylehub_cita_list" model="ir.ui.view">
+        <field name="name">stylehub.cita.list</field>
+        <field name="model">stylehub.cita</field>
+        <field name="arch" type="xml">
+            <list string="Citas">
+                    <field name="referencia"/>
+                    <field name="cliente_id"/>
+                    <field name="estilista_id"/>
+                    <field name="fecha_inicio"/>
+                    <field name="fecha_fin"/>
+                    <field name="total"/>
+                    <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Formulario de cita: datos principales y servicios -->
+    <record id="view_stylehub_cita_form" model="ir.ui.view">
+        <field name="name">stylehub.cita.form</field>
+        <field name="model">stylehub.cita</field>
+        <field name="arch" type="xml">
+            <form string="Cita">
+                <header>
+                        <button name="action_confirmar" string="Confirmar" type="object" class="btn-primary" modifiers="{'invisible': [('estado', '!=', 'draft')]}"/>
+                        <button name="action_realizar" string="Realizada" type="object" class="btn-primary" modifiers="{'invisible': [('estado', '!=', 'confirmed')]}"/>
+                        <button name="action_cancelar" string="Cancelar" type="object" class="btn-secondary" modifiers="{'invisible': [('estado', '=', 'cancel')]}"/>
+                        <button name="action_reabrir" string="Reabrir" type="object" modifiers="{'invisible': [('estado', '!=', 'cancel')]}"/>
+                        <field name="estado" widget="statusbar" statusbar_visible="draft,confirmed,done,cancel"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                                <field name="cliente_id"/>
+                                <field name="estilista_id"/>
+                                <field name="fecha_inicio"/>
+                                <field name="fecha_fin" readonly="1"/>
+                        </group>
+                        <group>
+                                <field name="duracion_horas" readonly="1"/>
+                                <field name="total" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Servicios">
+                            <field name="linea_ids">
+                                <list editable="bottom">
+                                         <field name="servicio_id"
+                                             domain="['|', ('especialidad_ids', '=', False), ('especialidad_ids', 'in', estilista_especialidad_ids)]"
+                                             options="{'no_create': True, 'no_create_edit': True}"/>
+                                        <field name="cantidad"/>
+                                        <field name="precio_unitario"/>
+                                        <field name="duracion_horas" readonly="1"/>
+                                        <field name="subtotal" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista calendario para planificar horarios -->
+    <record id="view_stylehub_cita_calendar" model="ir.ui.view">
+        <field name="name">stylehub.cita.calendar</field>
+        <field name="model">stylehub.cita</field>
+        <field name="arch" type="xml">
+            <calendar string="Citas" date_start="fecha_inicio" date_stop="fecha_fin" color="estilista_id">
+                    <field name="referencia"/>
+                    <field name="cliente_id"/>
+                    <field name="estilista_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Vista kanban agrupada por estado -->
+    <record id="view_stylehub_cita_kanban" model="ir.ui.view">
+        <field name="name">stylehub.cita.kanban</field>
+        <field name="model">stylehub.cita</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="estado">
+                    <field name="referencia"/>
+                    <field name="cliente_id"/>
+                <field name="estilista_id"/>
+                    <field name="fecha_inicio"/>
+                    <field name="fecha_fin"/>
+                    <field name="total"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                                <strong><field name="referencia"/></strong>
+                                <div><field name="cliente_id"/></div>
+                            <div><field name="estilista_id"/></div>
+                                <div><field name="fecha_inicio"/></div>
+                                <div><field name="fecha_fin"/></div>
+                                <div><field name="total"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Busqueda y filtros de citas -->
+    <record id="view_stylehub_cita_search" model="ir.ui.view">
+        <field name="name">stylehub.cita.search</field>
+        <field name="model">stylehub.cita</field>
+        <field name="arch" type="xml">
+            <search string="Buscar citas">
+                    <field name="cliente_id"/>
+                <field name="estilista_id"/>
+                    <field name="estado"/>
+                <filter string="Hoy" name="today" domain="[('fecha_inicio','&gt;=',context_today()),('fecha_inicio','&lt;',context_today()+relativedelta(days=1))]"/>
+                <group expand="0" string="Agrupar por">
+                        <filter string="Estado" name="group_state" context="{'group_by': 'estado'}"/>
+                    <filter string="Estilista" name="group_estilista" context="{'group_by': 'estilista_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

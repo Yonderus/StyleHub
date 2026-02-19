@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stylehub_estilista_user,access.stylehub.estilista.user,model_stylehub_estilista,base.group_user,1,1,1,1
+access_stylehub_servicio_user,access.stylehub.servicio.user,model_stylehub_servicio,base.group_user,1,1,1,1
+access_stylehub_cita_user,access.stylehub.cita.user,model_stylehub_cita,base.group_user,1,1,1,1
+access_stylehub_cita_linea_user,access.stylehub.cita.linea.user,model_stylehub_cita_linea,base.group_user,1,1,1,1
+access_stylehub_especialidad_user,access.stylehub.especialidad.user,model_stylehub_especialidad,base.group_user,1,1,1,1

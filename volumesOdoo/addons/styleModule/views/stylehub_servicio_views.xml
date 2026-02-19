@@ -1,0 +1,35 @@
+<odoo>
+    <!-- Lista de servicios -->
+    <record id="view_stylehub_servicio_list" model="ir.ui.view">
+        <field name="name">stylehub.servicio.list</field>
+        <field name="model">stylehub.servicio</field>
+        <field name="arch" type="xml">
+            <list string="Servicios">
+                <field name="nombre"/>
+                <field name="especialidad_ids" widget="many2many_tags"/>
+                <field name="precio"/>
+                <field name="duracion_horas"/>
+                <field name="activo"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Formulario de servicio con datos basicos -->
+    <record id="view_stylehub_servicio_form" model="ir.ui.view">
+        <field name="name">stylehub.servicio.form</field>
+        <field name="model">stylehub.servicio</field>
+        <field name="arch" type="xml">
+            <form string="Servicio">
+                <sheet>
+                    <group>
+                        <field name="nombre"/>
+                        <field name="especialidad_ids" widget="many2many_tags"/>
+                        <field name="precio"/>
+                        <field name="duracion_horas"/>
+                        <field name="activo"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

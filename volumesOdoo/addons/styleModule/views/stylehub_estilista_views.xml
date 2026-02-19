@@ -1,0 +1,38 @@
+<odoo>
+    <!-- Lista de estilistas -->
+    <record id="view_stylehub_estilista_tree" model="ir.ui.view">
+        <field name="name">stylehub.estilista.tree</field>
+        <field name="model">stylehub.estilista</field>
+        <field name="arch" type="xml">
+            <list string="Estilistas">
+                <field name="nombre"/>
+                <field name="especialidad_ids" widget="many2many_tags"/>
+                <field name="activo"/>
+                <!-- <field name="imagen"/> -->
+            </list>
+        </field>
+    </record>
+
+    <!-- Formulario de estilista con datos y foto -->
+    <record id="view_stylehub_estilista_form" model="ir.ui.view">
+        <field name="name">stylehub.estilista.form</field>
+        <field name="model">stylehub.estilista</field>
+        <field name="arch" type="xml">
+            <form string="Estilista">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="nombre"/>
+                            <field name="especialidad_ids" widget="many2many_tags"/>
+                            <field name="activo"/>
+                        </group>
+                        <group>
+                            <field name="imagen" widget="image" class="oe_avatar"
+                                   options="{'size': [160, 160]}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
